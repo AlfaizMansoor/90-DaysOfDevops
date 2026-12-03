@@ -1,0 +1,4 @@
+FROM trainwithshubham/notes-app:latest
+
+RUN pip install --no-cache-dir --no-deps django-prometheus prometheus-client && \
+    python3 -c 's=open("notesapp/settings.py").read(); open("notesapp/settings.py","w").write(s.replace("INSTALLED_APPS = [","INSTALLED_APPS = [\n    \"django_prometheus\",")); u="from django.urls import include\n"+open("notesapp/urls.py").read(); open("notesapp/urls.py","w").write(u.replace("urlpatterns = [","urlpatterns = [\n    path(\"\", include(\"django_prometheus.urls\")),"))'
