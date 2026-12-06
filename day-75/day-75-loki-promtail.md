@@ -306,4 +306,7 @@ The real power of observability is correlation -- seeing metrics and logs togeth
 #### How does having metrics and logs in the same tool (Grafana) help during incident response compared to checking separate systems?
 *Note: notes-app container is not generating log and metrices.
 
+**Day-(73-76) - Obseravability devops link:** <https://github.com/AlfaizMansoor/90-DaysOfDevops/tree/main/observability-stack>
+
+
 ---

@@ -291,4 +291,7 @@ command:
 #### What happens when retention is exceeded? Why is a volume mount important for Prometheus data?
 * **When retention is exceeded:** Prometheus automatically deletes the oldest time-series data blocks to stay within your time.
 * **Why a volume mount is important:** stores metrices as data, prevents historical metrics from being wiped when the container restarts or updates.
+
+**Day-(73-76) - Obseravability devops link:** <https://github.com/AlfaizMansoor/90-DaysOfDevops/tree/main/observability-stack>
+
 ---
