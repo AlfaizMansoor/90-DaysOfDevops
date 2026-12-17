@@ -226,8 +226,12 @@ tfplan
 
 # SSh Keys
 my-Key
+new-key
+new-key.pub
 my-key.pub
 ansible-new-key
 ansible-new-key.pub
 *.pub
 *.pem
+Ansible-key
+Ansible-key.pub

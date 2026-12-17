@@ -1,0 +1,22 @@
+kind: Pod
+apiVersion: v1
+
+metadata: 
+  name: config-fetch
+
+spec: 
+  containers:
+  - name: config-fetch
+    image: busybox:latest
+    command:
+    - "sh"
+    - "-c"
+    - "while true; do echo \"[$(date +%T)] Content of file:\"; cat /etc/config/message; echo \"\"; sleep 5; done"
+    volumeMounts:
+    - name: config-volume
+      mountPath: /etc/config
+
+  volumes:
+  - name: config-volume
+    configMap:
+      name: my-configmap

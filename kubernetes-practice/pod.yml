@@ -1,0 +1,14 @@
+kind: Pod
+apiVersion: v1
+
+metadata:
+  name: busy-box
+
+spec:
+  containers:
+  - name: busy-box
+    image: busybox:latest
+    command: ["sh", "-c", "echo '=== Loaded Environment Variables ===' && env&& sleep 3600"]
+    envFrom: 
+    - configMapRef:
+        name: my-config
