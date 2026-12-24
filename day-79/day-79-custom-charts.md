@@ -1,4 +1,4 @@
-![day-79/Screenshot From 2026-12-24 15-19-20.pngday-79/Screenshot From 2026-12-24 15-19-20.pngday-79/Screenshot From 2026-12-24 15-19-20.pngday-79/Screenshot From 2026-12-24 15-19-20.pngday-79/Screenshot From 2026-12-24 15-19-20.png](<Screenshot From 2026-12-24 15-19-20.png>)# Day 79 -- Creating a Custom Helm Chart for AI-BankApp
+# Day 79 -- Creating a Custom Helm Chart for AI-BankApp
 ## TASK-1: Scaffold the Chart and Study the Raw Manifests
 1. I make sure that AI-BankApp repo cloned:
 ```bash
@@ -145,7 +145,7 @@ gateway:
     enabled: false
 ```
 
-**Compare:** The raw `k8s/secrets.yml` has base64-encoded credentials hardcoded. The Helm chart uses `values.yaml` and templates the Secret, so each environment can override credentials without editing YAML.
+The raw **`k8s/secrets.yml`** has base64-encoded credentials hardcoded. The Helm chart uses **`values.yaml`** and templates the Secret, so each environment can override credentials without editing YAML.
 
 * **`k8s/secrets.yml`** : it has base64 encoded credentials.
 * **`values.yaml`** : Helm chart uses `values.yaml` and templates the Secret
