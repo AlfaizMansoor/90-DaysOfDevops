@@ -40,12 +40,6 @@ mysql:
 
 # Ollama AI configuration
 ollama:
-      memory: "2Gi"
-      cpu: "900m"
-limits:
-      memory: "2.5Gi"
-      cpu: "1500m"
-persistence:
   enabled: true
   image:
     repository: ollama/ollama

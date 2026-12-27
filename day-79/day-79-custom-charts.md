@@ -545,7 +545,7 @@ helm template my-bankapp bankapp/
 
 Review the output. Every `{{ }}` should be resolved to actual values.
 
-3. **Render with overrides:**
+3. **Render with overrides**
 ```bash
 helm template my-bankapp bankapp/ \
   --set bankapp.image.tag=abc1234 \
