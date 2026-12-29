@@ -18,25 +18,44 @@ module "eks" {
   # EKS Add-ons (latest versions auto-resolved)
   addons = {
     coredns = {
-      most_recent = true
+      most_recent                 = true
+      resolve_conflicts_on_create = "OVERWRITE"
+      resolve_conflicts_on_update = "OVERWRITE"
     }
     kube-proxy = {
-      most_recent = true
+      most_recent    = true
+      before_compute = true
     }
     vpc-cni = {
       most_recent    = true
       before_compute = true
+      configuration_values = jsonencode({
+        env = {
+          ENABLE_PREFIX_DELEGATION = "true"
+          WARM_PREFIX_TARGET       = "1"
+        }
+      })
     }
     eks-pod-identity-agent = {
       most_recent    = true
       before_compute = true
     }
     aws-ebs-csi-driver = {
-      most_recent              = true
-      service_account_role_arn = module.ebs_csi_irsa.iam_role_arn
+      most_recent                 = true
+      service_account_role_arn    = module.ebs_csi_irsa.iam_role_arn
+      resolve_conflicts_on_create = "OVERWRITE"
+      resolve_conflicts_on_update = "OVERWRITE"
+      configuration_values = jsonencode({
+        controller = {
+          replicaCount = 1
+        }
+      })
     }
+
     metrics-server = {
-      most_recent = true
+      most_recent                 = true
+      resolve_conflicts_on_create = "OVERWRITE"
+      resolve_conflicts_on_update = "OVERWRITE"
     }
   }
 
@@ -52,6 +71,21 @@ module "eks" {
       desired_size   = var.node_desired_count
       min_size       = var.node_desired_count
       max_size       = var.node_max_count
+
+      cloudinit_pre_nodeadm = [
+        {
+          content_type = "application/node.eks.aws"
+          content      = <<-EOT
+            ---
+            apiVersion: node.eks.aws/v1alpha1
+            kind: NodeConfig
+            spec:
+              kubelet:
+                config:
+                  maxPods: 10
+          EOT
+        }
+      ]
 
       tags = {
         NodeGroup = "bankapp"
@@ -79,3 +113,4 @@ module "ebs_csi_irsa" {
 
   tags = local.tags
 }
+

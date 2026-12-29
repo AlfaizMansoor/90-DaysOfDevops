@@ -13,13 +13,13 @@ variable "cluster_name" {
 variable "cluster_version" {
   description = "Kubernetes version for EKS"
   type        = string
-  default     = "1.35"
+  default     = "1.37"
 }
 
 variable "node_instance_type" {
   description = "EC2 instance type for EKS worker nodes"
   type        = string
-  default     = "t3.medium"
+  default     = "t3.small"
 }
 
 variable "node_desired_count" {
@@ -31,5 +31,5 @@ variable "node_desired_count" {
 variable "node_max_count" {
   description = "Maximum number of worker nodes"
   type        = number
-  default     = 5
+  default     = 4
 }
