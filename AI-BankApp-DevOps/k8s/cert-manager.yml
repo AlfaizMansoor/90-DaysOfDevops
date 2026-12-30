@@ -9,7 +9,7 @@ metadata:
 spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
-    email: mentor@trainwithshubham.com
+    email: alfaizmansoordev@gmail.com
     privateKeySecretRef:
       name: letsencrypt-account-key
     solvers:

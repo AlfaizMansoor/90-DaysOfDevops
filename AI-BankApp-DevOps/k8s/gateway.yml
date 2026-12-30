@@ -90,5 +90,5 @@ spec:
     consistentHash:
       type: Cookie
       cookie:
-        name: BANKAPP_AFFINITY
+        name: BANKAPP_AFFINITY"
         ttl: 3600s
